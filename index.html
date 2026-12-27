@@ -394,54 +394,72 @@
   }
 
   /* ---------- dashboard: compact, all-in-one interactive band ---------- */
-.db{background:var(--night); color:#fff; padding:36px 0 32px;}
-.db-head{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:16px;}
-.db-head h2{color:#fff; font-size:clamp(1.6rem,3vw,2.2rem); margin:0;}
+/* ---------- dashboard: ultra-compact, single-row layout ---------- */
+.db{background:var(--night); color:#fff; padding:28px 0 26px;}
+
+/* header + inline KPIs */
+.db-head{display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:12px;}
+.db-head h2{color:#fff; font-size:clamp(1.45rem,2.4vw,1.95rem); margin:0;}
 .db .eyebrow{background:rgba(247,181,56,.18); color:var(--sun);}
-.db-hint{margin:0; font-size:.82rem; color:rgba(255,255,255,.7); max-width:34ch;}
+.db-hint{margin:0; font-size:.78rem; color:rgba(255,255,255,.7); max-width:34ch;}
 
-/* compact inline KPIs */
-.db-kpis{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
-.db-kpi{display:flex; align-items:baseline; gap:8px; background:rgba(143,214,208,.09); border:1px solid rgba(143,214,208,.2); border-radius:10px; padding:6px 12px; transition:transform .2s, background .2s;}
+.db-kpis{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+.db-kpi{display:flex; align-items:baseline; gap:6px; background:rgba(143,214,208,.09); border:1px solid rgba(143,214,208,.2); border-radius:8px; padding:4px 10px; transition:transform .2s, background .2s;}
 .db-kpi:hover{transform:translateY(-2px); background:rgba(143,214,208,.16);}
-.db-kv{font:500 1.75rem/1 'Newsreader', serif; color:var(--sun); letter-spacing:-.02em;}
-.db-kl{font:600 .78rem 'IBM Plex Sans', sans-serif; color:rgba(255,255,255,.82);}
+.db-kv{font:500 1.45rem/1 'Newsreader', serif; color:var(--sun); letter-spacing:-.02em;}
+.db-kl{font:600 .74rem 'IBM Plex Sans', sans-serif; color:rgba(255,255,255,.82);}
 
-/* all-views grid */
-.db-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:12px;}
-.db-card, .db-panel{background:rgba(255,255,255,.04); border:1px solid rgba(143,214,208,.18); border-radius:14px; padding:14px 16px;}
-.db-card h3, .db-panel h3{font:700 .88rem 'IBM Plex Sans', sans-serif; color:#fff; margin:0 0 10px;}
+/* SINGLE ROW for all dashboard cards/panels */
+.db-grid{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0, 1fr);
+  gap:10px;
+  align-items:stretch;
+}
+.db-card, .db-panel{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(143,214,208,.18);
+  border-radius:12px;
+  padding:12px 14px;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.db-card h3, .db-panel h3{font:700 .82rem 'IBM Plex Sans', sans-serif; color:#fff; margin:0 0 8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 
-/* vertical bars */
-.db-cols{display:grid; grid-template-columns:repeat(auto-fit, minmax(56px, 1fr)); gap:10px; align-items:end; height:115px;}
-.db-vb{display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:4px; text-decoration:none; color:#fff; border-radius:8px; padding:4px 0; transition:background .2s;}
+/* vertical bars (compact for narrow single-row columns) */
+.db-cols{display:grid; grid-template-columns:repeat(auto-fit, minmax(36px, 1fr)); gap:6px; align-items:end; height:105px;}
+.db-vb{display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:3px; text-decoration:none; color:#fff; border-radius:6px; padding:2px 0; transition:background .2s;}
 .db-vb:hover{background:rgba(255,255,255,.06);}
-.db-vv{font:800 .82rem 'IBM Plex Sans', sans-serif; color:var(--sun);}
-.db-vbar{display:block; width:100%; max-width:48px; min-height:4px; border-radius:8px 8px 3px 3px; background:linear-gradient(180deg, var(--glacier), var(--teal)); transform-origin:bottom; animation:db-up .8s cubic-bezier(.2,.8,.2,1) both;}
-.db-vl{font:600 .76rem 'IBM Plex Sans', sans-serif; color:rgba(255,255,255,.75); text-align:center;}
+.db-vv{font:800 .75rem 'IBM Plex Sans', sans-serif; color:var(--sun);}
+.db-vbar{display:block; width:100%; max-width:34px; min-height:4px; border-radius:6px 6px 2px 2px; background:linear-gradient(180deg, var(--glacier), var(--teal)); transform-origin:bottom; animation:db-up .8s cubic-bezier(.2,.8,.2,1) both;}
+.db-vl{font:600 .68rem 'IBM Plex Sans', sans-serif; color:rgba(255,255,255,.75); text-align:center; line-height:1.1;}
 
-/* horizontal rows */
-.db-rows{display:grid; gap:5px;}
-.db-row{display:grid; grid-template-columns:minmax(110px,160px) 1fr 32px; gap:10px; align-items:center; width:100%; text-align:left; background:transparent; border:0; border-radius:8px; padding:4px 6px; color:#fff; font:600 .82rem 'IBM Plex Sans', sans-serif; cursor:pointer; transition:background .2s;}
+/* horizontal rows (compact for narrow single-row columns) */
+.db-rows{display:grid; gap:4px;}
+.db-row{display:grid; grid-template-columns:minmax(85px, 125px) 1fr 26px; gap:8px; align-items:center; width:100%; text-align:left; background:transparent; border:0; border-radius:6px; padding:3px 4px; color:#fff; font:600 .75rem 'IBM Plex Sans', sans-serif; cursor:pointer; transition:background .2s;}
+.db-row span:first-child{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .db-row:hover{background:rgba(255,255,255,.07);}
 .db-row:hover .db-fill{filter:brightness(1.15);}
-.db-track{height:8px; border-radius:999px; background:rgba(255,255,255,.1); overflow:hidden; display:block;}
+.db-track{height:7px; border-radius:999px; background:rgba(255,255,255,.1); overflow:hidden; display:block;}
 .db-fill{display:block; height:100%; border-radius:999px; transform-origin:left; animation:db-grow .8s cubic-bezier(.2,.8,.2,1) both;}
-.db-n{font:800 .82rem 'IBM Plex Sans', sans-serif; color:var(--sun); text-align:right;}
+.db-n{font:800 .75rem 'IBM Plex Sans', sans-serif; color:var(--sun); text-align:right;}
 
 /* compact SVG rings */
-.db-rings{display:flex; gap:12px; justify-content:space-around; align-items:center; padding:2px 0;}
-.db-ring{position:relative; width:112px; text-align:center;}
-.db-ring svg{width:112px; height:112px; transform:rotate(-90deg);}
+.db-rings{display:flex; gap:8px; justify-content:space-around; align-items:center; padding:2px 0;}
+.db-ring{position:relative; width:94px; text-align:center;}
+.db-ring svg{width:94px; height:94px; transform:rotate(-90deg);}
 .db-ring .rt{fill:none; stroke:rgba(255,255,255,.1); stroke-width:9;}
 .db-ring .rf{fill:none; stroke-width:9; stroke-linecap:round;}
-.c-sun{stroke:var(--sun);} 
+.c-sun{stroke:var(--sun);}
 .db-ring .c-lakes{stroke:var(--glacier); background:none;}
-.db-rv{position:absolute; left:0; right:0; top:36px; display:flex; flex-direction:column; line-height:1.05;}
-.db-rv b{font:500 1.45rem 'Newsreader', serif; color:var(--sun);}
-.db-rv small{font:600 .68rem 'IBM Plex Sans', sans-serif; color:rgba(255,255,255,.7);}
-.db-rl{display:block; margin-top:4px; font:700 .78rem 'IBM Plex Sans', sans-serif; color:#fff;}
-.db-note{font-size:.72rem; color:rgba(255,255,255,.6); margin:6px 0 0; text-align:center;}
+.db-rv{position:absolute; left:0; right:0; top:30px; display:flex; flex-direction:column; line-height:1.05;}
+.db-rv b{font:500 1.25rem 'Newsreader', serif; color:var(--sun);}
+.db-rv small{font:600 .62rem 'IBM Plex Sans', sans-serif; color:rgba(255,255,255,.7);}
+.db-rl{display:block; margin-top:3px; font:700 .72rem 'IBM Plex Sans', sans-serif; color:#fff;}
+.db-note{font-size:.68rem; color:rgba(255,255,255,.6); margin:4px 0 0; text-align:center;}
 
 /* category colors */
 .c-lakes{background:var(--teal);} .c-micro{background:var(--rose);} .c-water{background:var(--blue);}
@@ -451,15 +469,18 @@
 @keyframes db-up{from{transform:scaleY(0);} to{transform:scaleY(1);}}
 @keyframes db-grow{from{transform:scaleX(0);} to{transform:scaleX(1);}}
 
-@media (max-width:768px){
+/* stack cleanly on smaller screens */
+@media (max-width:1024px){
+  .db-grid{grid-auto-flow:row; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));}
+}
+@media (max-width:600px){
   .db-grid{grid-template-columns:1fr;}
-  .db-row{grid-template-columns:1fr 32px;}
-  .db-row .db-track{grid-column:1 / -1; order:3;}
 }
 @media (prefers-reduced-motion: reduce){
   .db-vbar,.db-fill{animation:none;}
 }
 </style>
+
 
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
