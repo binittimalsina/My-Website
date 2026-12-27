@@ -601,56 +601,114 @@
         <p class="eyebrow">Dashboard</p>
         <h2>The record in numbers</h2>
       </div>
-     
     </div>
 
-    <div class="db-kpis">
-      <div class="db-kpi"><span class="db-kv" data-count="13">13</span><span class="db-kl">Districts Worked At</span></div>
-     <div class="db-kpi"><span class="db-kv" data-stat="pubs" data-count="11">11</span><span class="db-kl">Publications</span></div>
-      <div class="db-kpi"><span class="db-kv" data-count="22">22</span><span class="db-kl">Institutions Worked At</span></div>
-     <div class="db-rings">
+    <!-- Single-row grid: 4 equal columns (KPIs | Year | Theme | Species Rings) -->
+    <div class="db-grid">
+      
+      <!-- Column 1: Stacked KPIs (matches .db-grid > .db-kpis) -->
+      <div class="db-kpis">
+        <div class="db-kpi">
+          <span class="db-kv" data-count="13">13</span>
+          <span class="db-kl">Districts Worked At</span>
+        </div>
+        <div class="db-kpi">
+          <span class="db-kv" data-stat="pubs" data-count="11">11</span>
+          <span class="db-kl">Publications</span>
+        </div>
+        <div class="db-kpi">
+          <span class="db-kv" data-count="22">22</span>
+          <span class="db-kl">Institutions Worked At</span>
+        </div>
+      </div>
+
+      <!-- Column 2: Publications by year -->
+      <div class="db-card">
+        <h3>Publications by year</h3>
+        <div class="db-cols">
+          <a class="db-vb" href="#pub-2023" title="1 publication in 2023">
+            <span class="db-vv">1</span>
+            <span class="db-vbar" style="height:12.5%"></span>
+            <span class="db-vl">2023</span>
+          </a>
+          <a class="db-vb" href="#pub-2025" title="2 publications in 2025">
+            <span class="db-vv">2</span>
+            <span class="db-vbar" style="height:25%"></span>
+            <span class="db-vl">2025</span>
+          </a>
+          <a class="db-vb" href="#pub-2026" title="8 publications in 2026">
+            <span class="db-vv">8</span>
+            <span class="db-vbar" style="height:100%"></span>
+            <span class="db-vl">2026</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 3: Publications by theme -->
+      <div class="db-card">
+        <h3>Publications by theme</h3>
+        <div class="db-rows">
+          <button class="db-row" data-theme="lakes" title="Show lakes and algae papers">
+            <span>Lakes and algae</span>
+            <span class="db-track"><span class="db-fill c-lakes" style="width:100%"></span></span>
+            <span class="db-n">3</span>
+          </button>
+          <button class="db-row" data-theme="micro" title="Show microplastics papers">
+            <span>Microplastics</span>
+            <span class="db-track"><span class="db-fill c-micro" style="width:66%"></span></span>
+            <span class="db-n">2</span>
+          </button>
+          <button class="db-row" data-theme="water" title="Show drinking water papers">
+            <span>Drinking water</span>
+            <span class="db-track"><span class="db-fill c-water" style="width:66%"></span></span>
+            <span class="db-n">2</span>
+          </button>
+          <button class="db-row" data-theme="land" title="Show soils and vegetation papers">
+            <span>Soils and vegetation</span>
+            <span class="db-track"><span class="db-fill c-land" style="width:66%"></span></span>
+            <span class="db-n">2</span>
+          </button>
+          <button class="db-row" data-theme="people" title="Show people and plants papers">
+            <span>People and plants</span>
+            <span class="db-track"><span class="db-fill c-people" style="width:33%"></span></span>
+            <span class="db-n">1</span>
+          </button>
+          <button class="db-row" data-theme="bio" title="Show biodiversity papers">
+            <span>Biodiversity</span>
+            <span class="db-track"><span class="db-fill c-bio" style="width:33%"></span></span>
+            <span class="db-n">1</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Column 4: Species Rings wrapped in .db-card -->
+      <div class="db-card">
+        <h3>Species recorded</h3>
+        <div class="db-rings">
           <div class="db-ring" title="345 of 902 bird species">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="rt"/><circle cx="60" cy="60" r="46" class="rf c-lakes" style="stroke-dasharray:110.5 289"/></svg>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="46" class="rt" />
+              <circle cx="60" cy="60" r="46" class="rf c-lakes" style="stroke-dasharray:110.5 289" />
+            </svg>
             <span class="db-rv"><b data-count="345">345</b><small>of 902</small></span>
             <span class="db-rl">Birds</span>
           </div>
-           </div>
+
           <div class="db-ring" title="150 of 697 butterfly species">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="rt"/><circle cx="60" cy="60" r="46" class="rf c-sun" style="stroke-dasharray:62.2 289"/></svg>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="46" class="rt" />
+              <circle cx="60" cy="60" r="46" class="rf c-sun" style="stroke-dasharray:62.2 289" />
+            </svg>
             <span class="db-rv"><b data-count="150">150</b><small>of 697</small></span>
             <span class="db-rl">Butterflies</span>
           </div>
         </div>
       </div>
-  
 
-    <div class="db-grid">
-      <div class="db-card">
-        <h3>Publications by year</h3>
-        <div class="db-cols">
-          <a class="db-vb" href="#pub-2023" title="1 publication in 2023"><span class="db-vv">1</span><span class="db-vbar" style="height:12.5%"></span><span class="db-vl">2023</span></a>
-          <a class="db-vb" href="#pub-2025" title="2 publications in 2025"><span class="db-vv">2</span><span class="db-vbar" style="height:25%"></span><span class="db-vl">2025</span></a>
-          <a class="db-vb" href="#pub-2026" title="8 publications in 2026"><span class="db-vv">8</span><span class="db-vbar" style="height:100%"></span><span class="db-vl">2026</span></a>
-        </div>
-      </div>
-
-      <div class="db-card">
-        <h3>Publications by theme</h3>
-        <div class="db-rows">
-          <button class="db-row" data-theme="lakes" title="Show lakes and algae papers"><span>Lakes and algae</span><span class="db-track"><span class="db-fill c-lakes" style="width:100%"></span></span><span class="db-n">3</span></button>
-          <button class="db-row" data-theme="micro" title="Show microplastics papers"><span>Microplastics</span><span class="db-track"><span class="db-fill c-micro" style="width:66%"></span></span><span class="db-n">2</span></button>
-          <button class="db-row" data-theme="water" title="Show drinking water papers"><span>Drinking water</span><span class="db-track"><span class="db-fill c-water" style="width:66%"></span></span><span class="db-n">2</span></button>
-          <button class="db-row" data-theme="land" title="Show soils and vegetation papers"><span>Soils and vegetation</span><span class="db-track"><span class="db-fill c-land" style="width:66%"></span></span><span class="db-n">2</span></button>
-          <button class="db-row" data-theme="people" title="Show people and plants papers"><span>People and plants</span><span class="db-track"><span class="db-fill c-people" style="width:33%"></span></span><span class="db-n">1</span></button>
-          <button class="db-row" data-theme="bio" title="Show biodiversity papers"><span>Biodiversity</span><span class="db-track"><span class="db-fill c-bio" style="width:33%"></span></span><span class="db-n">1</span></button>
-        </div>
-      </div>
-
-
-    
     </div>
   </div>
 </section>
+
 
 <section id="about">
   <div class="wrap">
